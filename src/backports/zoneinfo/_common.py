@@ -12,6 +12,12 @@ def load_tzdata(key):
     resource_name = components[-1]
 
     try:
+        if hasattr(importlib_resources, "files"):
+            return (
+                importlib_resources.files(package_name)
+                .joinpath(resource_name)
+                .open("rb")
+            )
         return importlib_resources.open_binary(package_name, resource_name)
     except (ImportError, FileNotFoundError, UnicodeEncodeError):
         # There are three types of exception that can be raised that all amount
