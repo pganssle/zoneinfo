@@ -9,6 +9,7 @@ recursive-include src *.pyi
 # Tests
 include tox.ini
 recursive-include tests *.py
+include tests/data/zoneinfo_data.json
 
 # Documentation
 recursive-include docs *.png
